@@ -57,12 +57,12 @@ def chip(svg, x, y, text, fill, kind="mono", size=12.5, padx=9, h=24, rot=0, sha
 # ---------- hero (compact) ----------
 def hero(t, P):
     T = THEMES[t]
-    W, H = 880, 172
+    W, H = 880, 140
     s = Svg(W, H, f"Hi, I'm {P['name']}. {P['tagline']}", T)
     s.board()
-    s.sticker(30, 30, 72, 72, "#fbf6ee", rx=17, shadow=5, stroke=2.5, shadow_fill=T["pop"])
-    s.text(66, 88, P["name"][0], "display", 54, "#22201c", "middle")
-    x0, ty = 126, 70
+    s.sticker(22, 20, 72, 72, "#fbf6ee", rx=17, shadow=5, stroke=2.5, shadow_fill=T["pop"])
+    s.text(58, 78, P["name"][0], "display", 54, "#22201c", "middle")
+    x0, ty = 116, 56
     s.text(x0, ty, "Hi, I'm", "display", 38, T["text"])
     nx = x0 + measure("Hi, I'm ", "display", 38)
     nw = measure(P["name"], "display", 38) + 18
@@ -73,61 +73,61 @@ def hero(t, P):
     for text, fill in P["chips"]:
         cx += chip(s, cx, y, text, fill, kind="body", size=12.5, padx=9, h=25, shadow=2) + 9
     cw = measure(P["corner"], "display", 15) + 22
-    s.sticker(W - cw - 28, 24, cw, 32, T["pop"], rx=8, rot=4, shadow=3)
-    s.text(W - cw / 2 - 28, 45, P["corner"], "display", 15, T["on-pop"], "middle", extra=' transform="rotate(4 %d 40)"' % (W - cw / 2 - 28))
+    s.sticker(W - cw - 22, 16, cw, 32, T["pop"], rx=8, rot=4, shadow=3)
+    s.text(W - cw / 2 - 22, 37, P["corner"], "display", 15, T["on-pop"], "middle", extra=' transform="rotate(4 %d 32)"' % (W - cw / 2 - 22))
     return s
 
 
 # ---------- section label (compact) ----------
 def label(t, title, tag, fill):
     T = THEMES[t]
-    W, H = 880, 52
+    W, H = 880, 44
     s = Svg(W, H, title, T)
     lw = measure(title, "display", 21) + 26
-    s.sticker(6, 8, lw, 36, T[fill], rx=10, rot=-2, shadow=4, stroke=2.2)
-    s.text(6 + lw / 2, 33, title, "display", 21, T["text"], "middle", extra=' transform="rotate(-2 %d 26)"' % (6 + lw / 2))
+    s.sticker(6, 4, lw, 36, T[fill], rx=10, rot=-2, shadow=4, stroke=2.2)
+    s.text(6 + lw / 2, 29, title, "display", 21, T["text"], "middle", extra=' transform="rotate(-2 %d 22)"' % (6 + lw / 2))
     tw = measure(tag, "mono", 13) + 20
-    s.add(f'<rect x="{lw + 24}" y="12" width="{tw:.1f}" height="27" rx="6" fill="{T["tag"]}" stroke="{T["boardline"]}" stroke-width="1.5"/>')
-    s.text(lw + 34, 30.5, tag, "mono", 13, T["text"])
+    s.add(f'<rect x="{lw + 24}" y="8" width="{tw:.1f}" height="27" rx="6" fill="{T["tag"]}" stroke="{T["boardline"]}" stroke-width="1.5"/>')
+    s.text(lw + 34, 26.5, tag, "mono", 13, T["text"])
     return s
 
 
 # ---------- app card (compact) ----------
 def app(t, a):
     T = THEMES[t]
-    W, H = 440, 172
+    W, H = 440, 140
     s = Svg(W, H, f"{a['name']}: {a['line']} {a['status']}. {a['fact']}", T)
     s.board()
-    x, y, w, h = 12, 12, W - 28, H - 28
+    x, y, w, h = 8, 8, W - 20, H - 20
     s.sticker(x, y, w, h, T["card"], rx=14, shadow=4)
-    s.sticker(x + 16, y + 16, 40, 40, T[a["tint"]], rx=10, shadow=2, stroke=2)
-    icon(s, a["icon"], x + 24, y + 24, 1.0, T["text"], 2.2)
-    s.text(x + 68, y + 42, a["name"], "display", 20, T["text"])
+    s.sticker(x + 14, y + 12, 36, 36, T[a["tint"]], rx=10, shadow=2, stroke=2)
+    icon(s, a["icon"], x + 20, y + 18, 1.0, T["text"], 2.2)
+    s.text(x + 62, y + 37, a["name"], "display", 20, T["text"])
     st = a["status"]
-    sx = x + 68 + measure(a["name"], "display", 20) + 10
+    sx = x + 62 + measure(a["name"], "display", 20) + 10
     stw = measure(st, "monob", 11.5) + 16
-    s.add(f'<rect x="{sx:.1f}" y="{y+27}" width="{stw:.1f}" height="20" rx="10" fill="{T["go"] if st == "live" else T["warn"]}" stroke="{T["line"]}" stroke-width="1.8"/>')
-    s.text(sx + stw / 2, y + 41, st, "monob", 11.5, "#15172b", "middle")
-    s.sticker(x + w - 34, y + 14, 22, 22, T["pop"], rx=6, shadow=2, stroke=1.8)
-    icon(s, "arrow", x + w - 31, y + 17, 0.68, T["on-pop"], 3)
-    ly = y + 82
+    s.add(f'<rect x="{sx:.1f}" y="{y+22}" width="{stw:.1f}" height="20" rx="10" fill="{T["go"] if st == "live" else T["warn"]}" stroke="{T["line"]}" stroke-width="1.8"/>')
+    s.text(sx + stw / 2, y + 36, st, "monob", 11.5, "#15172b", "middle")
+    s.sticker(x + w - 32, y + 11, 22, 22, T["pop"], rx=6, shadow=2, stroke=1.8)
+    icon(s, "arrow", x + w - 29, y + 14, 0.68, T["on-pop"], 3)
+    ly = y + 68
     for ln in wrap(a["line"], "body", 14.5, w - 34)[:2]:
-        s.text(x + 16, ly, ln, "body", 14.5, T["text"])
-        ly += 20
-    s.text(x + 16, y + h - 14, a["fact"], "mono", 12, T["muted"])
+        s.text(x + 14, ly, ln, "body", 14.5, T["text"])
+        ly += 19
+    s.text(x + 14, y + h - 11, a["fact"], "mono", 12, T["muted"])
     return s
 
 
 # ---------- reel card (compact) ----------
 def reel(t, r, thumb_b64):
     T = THEMES[t]
-    W, H = 220, 300
+    W, H = 220, 262
     s = Svg(W, H, f"{r['title']} ({r['date']}, Instagram)", T)
     s.board()
-    x, y, w, h = 8, 8, W - 22, H - 22
+    x, y, w, h = 6, 6, W - 16, H - 16
     s.sticker(x, y, w, h, T["card"], rx=12, shadow=4)
     tx, ty, tw = x + 10, y + 10, w - 20
-    th = tw * 1.0
+    th = tw * 0.82
     cid = f"clip{r['id'].replace('_', '')}"
     s.defs.append(f'<clipPath id="{cid}"><rect x="{tx}" y="{ty}" width="{tw}" height="{th:.1f}" rx="8"/></clipPath>')
     s.add(f'<image x="{tx}" y="{ty}" width="{tw}" height="{th:.1f}" preserveAspectRatio="xMidYMid slice" clip-path="url(#{cid})" '
@@ -140,7 +140,7 @@ def reel(t, r, thumb_b64):
     px, py = tx + tw - 18, ty + th - 18
     s.add(f'<circle cx="{px+2}" cy="{py+2}" r="12" fill="{T["line"]}"/><circle cx="{px}" cy="{py}" r="12" fill="{T["pop"]}" stroke="{T["line"]}" stroke-width="2"/>'
           f'<path d="M{px-3.5} {py-5.5}l9 5.5-9 5.5z" fill="{T["on-pop"]}"/>')
-    ly = ty + th + 22
+    ly = ty + th + 20
     for ln in wrap(r["title"], "body", 13.5, tw)[:2]:
         s.text(tx, ly, ln, "body", 13.5, T["text"])
         ly += 18
