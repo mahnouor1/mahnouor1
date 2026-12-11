@@ -159,27 +159,27 @@ def github_card(t, data, T, icon):
         q = [nz[int(len(nz) * f)] for f in (0.25, 0.5, 0.75)]
         return 1 + sum(v > x for x in q)
 
-    W, ch, gap = 880, 18, 3.5
+    W, ch, gap = 880, 15, 3
     n = len(weeks)
     gridw = W - 80
     cell = (gridw - (n - 1) * gap) / n
-    H = int(100 + 7 * (ch + gap) + 52)
+    H = int(86 + 7 * (ch + gap) + 42)
     label = f"On GitHub: {', '.join(f'{v} {l}' for v, l, _, _ in pills)}. {fmt(sum(shown))} contributions in the last 6 months."
     svg = Svg(W, H, label, T)
     svg.board()
-    svg.sticker(18, 16, W - 40, H - 36, T["card"], rx=14, shadow=4)
-    svg.text(40, 58, "On GitHub", "display", 21, T["text"])
+    svg.sticker(14, 10, W - 32, H - 26, T["card"], rx=14, shadow=4)
+    svg.text(36, 48, "On GitHub", "display", 21, T["text"])
     ic = T["pop"] if T["bg"].startswith("#f") else T["warn"]
     x = W - 40
     for v, l, tint, ico in reversed(pills):
         pw = 34 + measure(v, "display", 17) + 7 + measure(l, "mono", 12.5) + 14
         x -= pw
-        svg.sticker(x, 34, pw, 32, T[tint], rx=9, shadow=2, stroke=1.8)
-        icon(svg, ico, x + 9, 41, 0.75, ic, 2.6)
-        svg.text(x + 34, 56, v, "display", 17, T["text"])
-        svg.text(x + 34 + measure(v, "display", 17) + 7, 55, l, "mono", 12.5, T["text"])
+        svg.sticker(x, 24, pw, 32, T[tint], rx=9, shadow=2, stroke=1.8)
+        icon(svg, ico, x + 9, 31, 0.75, ic, 2.6)
+        svg.text(x + 34, 46, v, "display", 17, T["text"])
+        svg.text(x + 34 + measure(v, "display", 17) + 7, 45, l, "mono", 12.5, T["text"])
         x -= 10
-    gx, gy = 40, 100
+    gx, gy = 40, 86
     for i, w in enumerate(weeks):
         cx = gx + i * (cell + gap)
         if (i > 0 and w[0].day <= 7) or (i == 0 and w[0].day <= 14):
@@ -192,8 +192,8 @@ def github_card(t, data, T, icon):
             y = gy + j * (ch + gap)
             svg.add(f'<rect x="{cx:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{ch}" rx="4" fill="{HEAT[t][lv]}"/>')
             if v:
-                svg.text(cx + cell / 2, y + ch / 2 + 3.8, str(v), "monob", 10.5, HEAT_TEXT[t][lv], "middle")
-    by = gy + 7 * (ch + gap) + 18
+                svg.text(cx + cell / 2, y + ch / 2 + 3.4, str(v), "monob", 9.5, HEAT_TEXT[t][lv], "middle")
+    by = gy + 7 * (ch + gap) + 16
     svg.text(gx, by, f"{fmt(sum(shown))} contributions in the last 6 months", "mono", 12, T["muted"])
     lx = gx + gridw - 4 * 16 - 15 - measure("More", "mono", 12) - 6
     svg.text(lx - 6, by, "Less", "mono", 12, T["muted"], "end")
